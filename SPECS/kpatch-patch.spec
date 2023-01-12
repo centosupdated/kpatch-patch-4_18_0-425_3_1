@@ -1,17 +1,21 @@
 # Set to 1 if building an empty subscription-only package.
-%define empty_package		1
+%define empty_package		0
 
 #######################################################
 # Only need to update these variables and the changelog
 %define kernel_ver	4.18.0-425.3.1.el8
 %define kpatch_ver	0.9.6
-%define rpm_ver		0
-%define rpm_rel		0
+%define rpm_ver		1
+%define rpm_rel		2
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
-Source100:		XXX.patch
-#Source101:		YYY.patch
+#
+# https://bugzilla.redhat.com/2142784
+Source100: CVE-2022-2964.patch
+#
+# https://bugzilla.redhat.com/2147587
+Source101: CVE-2022-4139.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -67,6 +71,7 @@ Source0:	https://github.com/dynup/kpatch/archive/v%{kpatch_ver}.tar.gz
 Source10:	kernel-%{kernel_ver}.src.rpm
 
 # kpatch-build patches
+Patch1: v0.9.6-backport-MR-1281-create-diff-object-add-suppo.patch
 
 %global _dupsign_opts --keyname=rhelkpatch1
 
@@ -150,5 +155,11 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Fri Jan 06 2023 Joe Lawrence <joe.lawrence@redhat.com> [1-2.el8]
+- kernel: i915: Incorrect GPU TLB flush can lead to random memory access [2147587] {CVE-2022-4139}
+
+* Tue Dec 13 2022 Yannick Cote <ycote@redhat.com> [1-1.el8]
+- kernel: memory corruption in AX88179_178A based USB ethernet device. [2142784] {CVE-2022-2964}
+
 * Mon Oct 24 2022 Yannick Cote <ycote@redhat.com> [0-0.el8]
 - An empty patch to subscribe to kpatch stream for kernel-4.18.0-425.3.1.el8 [2137417]
