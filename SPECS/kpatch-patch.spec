@@ -6,7 +6,7 @@
 %define kernel_ver	4.18.0-425.3.1.el8
 %define kpatch_ver	0.9.6
 %define rpm_ver		1
-%define rpm_rel		2
+%define rpm_rel		3
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -16,6 +16,12 @@ Source100: CVE-2022-2964.patch
 #
 # https://bugzilla.redhat.com/2147587
 Source101: CVE-2022-4139.patch
+#
+# https://bugzilla.redhat.com/2141242
+Source102: CVE-2022-41222.patch
+#
+# https://bugzilla.redhat.com/2143184
+Source103: CVE-2022-43945.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -155,6 +161,10 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Mon Feb 06 2023 Yannick Cote <ycote@redhat.com> [1-3.el8]
+- kernel: nfsd buffer overflow by RPC message over TCP with garbage data [2143184] {CVE-2022-43945}
+- kernel: mm/mremap.c use-after-free vulnerability [2141242] {CVE-2022-41222}
+
 * Fri Jan 06 2023 Joe Lawrence <joe.lawrence@redhat.com> [1-2.el8]
 - kernel: i915: Incorrect GPU TLB flush can lead to random memory access [2147587] {CVE-2022-4139}
 
